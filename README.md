@@ -24,16 +24,6 @@ The design system is grounded in the `ui-ux-pro-max` skill's design database
 (a Marketplace + Enterprise-SaaS pattern) and the 21st.dev / `website-creation`
 conventions below.
 
-## Portfolio Navigator wireframe
-
-[`portfolio-navigator/index.html`](portfolio-navigator/index.html) is a
-self-contained concept wireframe of the guided buying journey across the whole
-Redington portfolio. It runs as three steps: **buying persona** (a few adaptive
-questions), **geography** (what is offered in the chosen market) and **route to
-market** (recommendation, solution layers and how to buy). Products, brands and
-services assemble on a stage as the buyer answers. All brands, availability and
-routes in it are illustrative placeholders.
-
 ## Skills
 
 All skills live under `.claude/skills/` and activate automatically when your
