@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portfolio Navigator Wireframe</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: an auditorium. One stage in the centre fills as the buyer answers;
+   the conversation sits stage-left, what we learned about the buyer sits stage-right. */
+:root{
+  color-scheme:dark;
+  --bg:#06100c; --stage-a:#0d2119; --stage-b:#07130e; --surface:#0e1c16; --surface-2:#15291f;
+  --line:rgba(214,240,226,.12); --line-2:rgba(214,240,226,.24);
+  --ink:#edf5ef; --ink-2:#b9c9bf; --muted:#869a8e;
+  --accent:#36d07f; --accent-soft:rgba(54,208,127,.14); --on-accent:#04140b;
+  --beam:#ffdf9a; --beam-soft:rgba(255,223,154,.14);
+  --warn:#f2b356; --warn-soft:rgba(242,179,86,.14); --gap:#ff9478;
+  --l-base:#36d07f; --l-isv:#7cc4ff; --l-market:#c9a3ff; --l-service:#ffdf9a;
+  --shadow:0 14px 36px rgba(0,0,0,.42);
+  --display:'Space Grotesk','Segoe UI',system-ui,sans-serif;
+  --body:'Inter','Segoe UI',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,'SFMono-Regular',Menlo,monospace;
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    color-scheme:light;
+    --bg:#f1f5f1; --stage-a:#ffffff; --stage-b:#e3ece5; --surface:#ffffff; --surface-2:#edf3ee;
+    --line:rgba(16,48,32,.14); --line-2:rgba(16,48,32,.3);
+    --ink:#0e2017; --ink-2:#31463a; --muted:#596d61;
+    --accent:#0b8a49; --accent-soft:rgba(11,138,73,.11); --on-accent:#ffffff;
+    --beam:#8f5a00; --beam-soft:rgba(255,200,90,.3);
+    --warn:#8f5600; --warn-soft:rgba(190,120,0,.13); --gap:#b23c1c;
+    --l-base:#0b8a49; --l-isv:#1d6fb8; --l-market:#7a45c4; --l-service:#a86a00;
+    --shadow:0 12px 30px rgba(20,50,35,.13);
+  }
+}
+:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#f1f5f1; --stage-a:#ffffff; --stage-b:#e3ece5; --surface:#ffffff; --surface-2:#edf3ee;
+  --line:rgba(16,48,32,.14); --line-2:rgba(16,48,32,.3);
+  --ink:#0e2017; --ink-2:#31463a; --muted:#596d61;
+  --accent:#0b8a49; --accent-soft:rgba(11,138,73,.11); --on-accent:#ffffff;
+  --beam:#8f5a00; --beam-soft:rgba(255,200,90,.3);
+  --warn:#8f5600; --warn-soft:rgba(190,120,0,.13); --gap:#b23c1c;
+  --l-base:#0b8a49; --l-isv:#1d6fb8; --l-market:#7a45c4; --l-service:#a86a00;
+  --shadow:0 12px 30px rgba(20,50,35,.13);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 14px/1.5 var(--body)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.app{max-width:1440px;margin:0 auto;display:grid;gap:14px;padding-block:16px 40px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* top bar */
+.top{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.mark{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;font:700 16px var(--display)}
+.mark span{font-weight:500;color:var(--muted)}
+.tag{font:600 10.5px var(--body);letter-spacing:.07em;text-transform:uppercase;color:var(--warn);background:var(--warn-soft);padding:3px 9px;border-radius:999px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tools label{font-size:12px;color:var(--muted)}
+.seg{display:inline-flex;border:1px solid var(--line-2);border-radius:999px;overflow:hidden}
+.seg button{background:none;border:0;padding:6px 12px;font-size:12.5px;color:var(--ink-2)}
+.seg button[aria-pressed=true]{background:var(--accent-soft);color:var(--ink);font-weight:600}
+.btn{border:1px solid var(--line-2);background:var(--surface);border-radius:10px;padding:9px 14px;font-weight:500}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--on-accent);border-color:transparent;font-weight:600;width:100%}
+.btn.small{padding:5px 11px;font-size:12.5px;border-radius:999px;background:none}
+.link{background:none;border:0;padding:0;color:var(--accent);font-size:12px;text-decoration:underline;text-underline-offset:2px}
+
+/* journey rail */
+.rail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.step{display:flex;gap:10px;align-items:center;text-align:left;background:none;border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-width:0}
+.step .num{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line-2);font:600 13px var(--display)}
+.step b{display:block;font:600 14px/1.2 var(--display)}
+.step small{display:block;color:var(--muted);font-size:12px}
+.step[aria-current=step]{border-color:var(--accent);background:var(--accent-soft)}
+.step[aria-current=step] .num{background:var(--accent);color:var(--on-accent);border-color:transparent}
+.step.done .num{color:var(--accent);border-color:var(--accent)}
+.step:disabled{cursor:default}
+.step:disabled b,.step:disabled .num{color:var(--muted)}
+
+/* three-column working area */
+.grid{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);align-items:start}
+.panel{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;min-width:0;align-content:start}
+.centre{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;min-width:0}
+.centre>*{min-width:0;max-width:100%}
+@media (min-width:900px){
+  .grid{grid-template-columns:300px minmax(0,1fr)}
+  .right{grid-column:1 / -1;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+}
+@media (min-width:1240px){
+  .grid{grid-template-columns:300px minmax(0,1fr) 320px}
+  .right{grid-column:auto;grid-template-columns:minmax(0,1fr)}
+}
+.app[data-phase=arrival] .grid{grid-template-columns:minmax(0,1fr)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}
+.card h3{font:600 11px var(--body);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.card p{margin:0 0 8px}
+.card p:last-child{margin-bottom:0}
+.small{font-size:12.5px;color:var(--ink-2)}
+.count{font:500 11px var(--mono);color:var(--muted);margin-bottom:6px}
+.q h2{font:600 21px/1.22 var(--display);margin:0 0 6px;text-wrap:balance}
+.q>p{color:var(--ink-2);margin:0 0 12px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+.opt:hover{border-color:var(--accent)}
+.opt b{display:block;font-weight:600}
+.opt small{display:block;color:var(--muted);font-size:12.5px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+.chip{border:1px solid var(--line-2);background:none;border-radius:999px;padding:6px 12px;font-size:13px}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);font-weight:600}
+.said{display:grid;gap:6px;margin:0 0 14px;padding:0;list-style:none}
+.said li{display:flex;gap:10px;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:6px;font-size:13px}
+.said span{display:block;color:var(--muted);font-size:11.5px}
+.search{width:100%;background:var(--bg);border:1px solid var(--line-2);border-radius:10px;padding:10px 12px;color:var(--ink);font:inherit;margin-bottom:10px}
+.stack{display:grid;gap:8px}
+
+/* the stage */
+.stage{position:relative;border:1px solid var(--line);border-radius:22px;padding:20px 14px 16px;overflow:hidden;
+  background:radial-gradient(75% 62% at 50% -6%,var(--beam-soft),transparent 70%),linear-gradient(180deg,var(--stage-a),var(--stage-b))}
+.stage-head{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between;align-items:flex-end;margin-bottom:10px}
+.stage-head h1{font:600 clamp(20px,2.3vw,27px)/1.15 var(--display);margin:0;text-wrap:balance}
+.stage-head p{margin:3px 0 0;color:var(--ink-2)}
+.arrival{display:grid;justify-items:center;text-align:center;gap:14px;padding:clamp(14px,4vw,44px) 4px 18px}
+.eyebrow{font:600 11px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--beam)}
+.arrival h1{font:600 clamp(30px,4.8vw,48px)/1.06 var(--display);margin:0;max-width:15ch;text-wrap:balance}
+.arrival>p{max-width:54ch;color:var(--ink-2);margin:0}
+.arrival .opts{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));width:min(880px,100%);margin-top:6px}
+.arrival .opt{background:var(--surface);padding:15px 16px;box-shadow:var(--shadow)}
+.row{position:relative;padding:15px 0 7px;display:grid;gap:7px;justify-items:center}
+.row::before{content:"";position:absolute;left:3%;right:3%;top:0;height:34px;border-top:1px solid var(--line);border-radius:50%;pointer-events:none}
+.row-label{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:center}
+.row.lit .row-label{color:var(--beam)}
+.seats{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;min-height:24px;max-width:100%}
+.tile{display:grid;gap:2px;text-align:left;min-width:126px;max-width:178px;padding:9px 11px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface);box-shadow:var(--shadow)}
+.tile:hover{border-color:var(--accent)}
+.tn{display:flex;gap:6px;align-items:flex-start;font:600 12.5px/1.25 var(--display)}
+.dot{flex:none;width:8px;height:8px;border-radius:50%;margin-top:4px;background:var(--l-base)}
+.dot.isv{background:var(--l-isv)}.dot.market{background:var(--l-market)}.dot.service{background:var(--l-service)}
+.tb{font-size:11.5px;color:var(--ink-2)}
+.tc{font-size:10px;color:var(--muted)}
+.flag{font-size:10px;font-weight:600;letter-spacing:.03em;color:var(--warn)}
+.tile.sel{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft),var(--shadow)}
+.tile.pick{border-color:var(--beam)}
+.tile.pick .flag{color:var(--beam)}
+.tile.gap,.tile.suggest{border-style:dashed;background:none;box-shadow:none}
+.tile.gap .tn span:last-child{text-decoration:line-through;color:var(--muted)}
+.tile.gap .flag{color:var(--gap)}
+.tile.suggest .flag{color:var(--accent)}
+.ghost{align-self:center;border:1px dashed var(--line-2);background:none;border-radius:999px;padding:3px 9px;font-size:11px;color:var(--muted)}
+.ghost:hover,.ghost.sel{color:var(--ink);border-color:var(--ink-2)}
+.more{font-size:11px;color:var(--muted);align-self:center}
+.enter{animation:arrive .65s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*70ms)}
+.ghost.enter{animation:fade .5s ease both;animation-delay:calc(var(--i,0)*16ms)}
+@keyframes arrive{from{opacity:0;transform:translateY(28px) scale(.85);filter:blur(6px)}60%{filter:none}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.stage-foot{display:flex;flex-wrap:wrap;gap:10px 16px;justify-content:space-between;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11.5px;color:var(--ink-2)}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.legend .dot{margin:0}
+
+/* persona, logic, geography */
+.who{font:600 18px/1.2 var(--display);margin:0 0 10px}
+.sig{display:grid;grid-template-columns:84px minmax(0,1fr);gap:6px 10px;margin:0}
+.sig dt{color:var(--muted);font-size:12px}
+.sig dd{margin:0;font-size:13px}
+.sig dd.unk{color:var(--muted)}
+.list{margin:10px 0 0;padding-left:18px;color:var(--ink-2);font-size:12.5px;display:grid;gap:4px}
+.bar{display:grid;grid-template-columns:88px minmax(0,1fr) 46px;gap:8px;align-items:center;font-size:12px;margin-bottom:5px}
+.bar i{display:block;height:6px;border-radius:3px;background:var(--surface-2);overflow:hidden}
+.bar i b{display:block;height:100%;background:var(--accent);border-radius:3px}
+.bar em{font:500 11px var(--mono);font-style:normal;color:var(--ink-2);text-align:right}
+.big{font:600 15px/1.3 var(--display)}
+.map{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:var(--bg);margin-bottom:10px}
+.grat{stroke:var(--line);stroke-width:1;fill:none}
+.map text{font:500 10px var(--body);fill:var(--ink-2)}
+.map text.faint{fill:var(--muted);font-size:8.5px}
+.pin{cursor:pointer}
+.pin .c{fill:var(--surface-2);stroke:var(--ink-2);stroke-width:1.5}
+.pin .hit{fill:transparent}
+.pin:hover .c{stroke:var(--accent)}
+.pin.on .c{fill:var(--accent);stroke:var(--accent)}
+.pin.on text{fill:var(--ink);font-weight:600}
+.fence{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-dasharray:4 4;transform-box:fill-box;transform-origin:center;animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.route{display:grid;gap:2px;text-align:left;border:1px solid var(--line);background:var(--surface-2);border-radius:12px;padding:11px 13px}
+.route:hover{border-color:var(--accent)}
+.route[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft)}
+.route b{font-weight:600}
+.route small{color:var(--ink-2);font-size:12.5px}
+.route:disabled{opacity:.5;cursor:not-allowed}
+.badge{justify-self:start;font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--on-accent);background:var(--accent);border-radius:999px;padding:1px 8px;margin-bottom:3px}
+
+/* recommendation sheet */
+.sheet h2{font:600 20px/1.2 var(--display);margin:0 0 12px}
+.five{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:16px}
+.five h4,.layers h4{font:600 11px var(--body);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+.five p{margin:0;font-size:13px}
+.layers{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:14px}
+.layers div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface-2);min-width:0}
+.layers h4{display:flex;gap:6px;align-items:center}
+.layers h4 .dot{margin:0}
+.layers p{margin:0;font-size:12.5px;color:var(--ink-2)}
+.scroll{overflow-x:auto;max-width:100%}
+table{width:100%;min-width:720px;border-collapse:collapse;font-size:13px}
+th{font:600 11px var(--body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line-2)}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+td .dot{display:inline-block;margin:0 6px 0 0}
+tr.gaprow td{color:var(--muted)}
+.ok{color:var(--accent);font-weight:600}.no{color:var(--gap);font-weight:600}.sw{color:var(--warn);font-weight:600}
+.foot{font-size:12px;color:var(--muted);max-width:90ch}
+@media (max-width:640px){.step small{display:none}.step{padding:8px}.step b{font-size:12.5px}.tile{min-width:118px}}
+@media (prefers-reduced-motion:reduce){.enter,.ghost.enter,.fence{animation:none!important}}
+</style>
+
+<div class="app" id="app" data-phase="arrival">
+  <header class="top">
+    <div class="mark">Redington <span>Portfolio Navigator</span> <span class="tag">Concept wireframe · illustrative data</span></div>
+    <div class="tools">
+      <label id="demo-l">Watch a persona</label>
+      <button class="btn small" data-act="demo" data-id="0" aria-describedby="demo-l">Decided</button>
+      <button class="btn small" data-act="demo" data-id="1" aria-describedby="demo-l">Outcome-led</button>
+      <button class="btn small" data-act="demo" data-id="2" aria-describedby="demo-l">Explorer</button>
+      <span class="seg" role="group" aria-label="Wording">
+        <button data-act="lang" data-id="plain" id="lang-plain">Plain words</button>
+        <button data-act="lang" data-id="tech" id="lang-tech">Technical</button>
+      </span>
+      <button class="btn small" data-act="restart">Start again</button>
+    </div>
+  </header>
+  <nav class="rail" id="rail" aria-label="Journey"></nav>
+  <main class="grid">
+    <section class="panel left" id="left" aria-label="Conversation"></section>
+    <section class="centre">
+      <div class="stage" id="stage" aria-live="polite"></div>
+      <div id="sheet"></div>
+    </section>
+    <aside class="panel right" id="right" aria-label="What we learned"></aside>
+  </main>
+  <p class="foot">Wireframe only. Brands, market availability, invoice formats and routes are illustrative placeholders to show how the journey behaves; replace them with the portfolio master, the line card for each market and the supported procurement processes. Nothing is sent or ordered from this page.</p>
+</div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const ROLES=[
+ {id:'use',p:'What your people use',t:'Endpoints and devices'},
+ {id:'connect',p:'What keeps everyone connected',t:'Network and collaboration'},
+ {id:'protect',p:'What keeps it safe',t:'Security and resilience'},
+ {id:'run',p:'Where it runs and is stored',t:'Compute, storage and cloud'},
+ {id:'smart',p:'What makes the work smarter',t:'Applications and AI'},
+ {id:'help',p:'Who makes it work',t:'Services and financing'}];
+const CATS={mob:'Mobility and lifestyle',euc:'End-user computing',game:'Gaming',infra:'Infrastructure',tel:'Telecom',edi:'Enterprise data infrastructure',ssd:'Software, security, cloud and AI',svc:'Redington services'};
+const OUT=[
+ {id:'workplace',t:'Equip a new or growing team',p:'We are opening an office or hiring'},
+ {id:'hybrid',t:'Enable secure hybrid work',p:'Our people work from everywhere now'},
+ {id:'secure',t:'Protect the business from cyber threats',p:'We worry about being hacked or losing data'},
+ {id:'data',t:'Modernise infrastructure, data and cloud',p:'Our systems are slow, full or getting old'},
+ {id:'bizapps',t:'Digitise sales, finance and invoicing',p:'We need invoicing and customer records in order'},
+ {id:'ai',t:'Put AI to work',p:'We want to use AI but do not know where to start'},
+ {id:'frontline',t:'Mobilise a field or frontline team',p:'Our people work on the move, not at desks'},
+ {id:'gaming',t:'Build a gaming or creator setup',p:'I want a gaming or creator setup'}];
+const SIZES=['Just me','2 to 20 people','21 to 200 people','More than 200 people'];
+const ENTRY={know:'I know the product or brand I need',goal:'I know what I want to achieve',explore:'I would like help understanding my options'};
+const FAMS=['Microsoft','Apple','Google','Samsung','HP','Dell','Lenovo','Cisco','AWS'];
+const ECOSYS=['Microsoft','Apple','Google','AWS'];
+const ECO={Microsoft:['Microsoft','Microsoft 365','Microsoft Defender','Microsoft Intune','Microsoft Entra','Microsoft Azure','Microsoft Dynamics 365','Microsoft 365 Copilot','Xbox'],
+ Apple:['Apple','Jamf'],Google:['Google Workspace','Google Cloud','Google Gemini'],Samsung:['Samsung','Samsung Knox','Samsung Odyssey'],
+ HP:['HP','HP OMEN','Poly'],Dell:['Dell'],Lenovo:['Lenovo','Lenovo Legion'],Cisco:['Cisco','Cisco Webex'],AWS:['AWS']};
+/* illustrative brand gaps per market */
+const BX={'Apple':['EG','NG'],'Garmin':['EG','NG','KE'],'Pure Storage':['EG','NG','KE','QA'],'ASUS ROG':['KE'],'Zoho':['TR'],'Nutanix':['NG']};
+const GEOS=[
+ {id:'IN',n:'India',cur:'INR',inv:'GST e-invoice',x:266.7,y:76.1,dx:-9,dy:4,a:'end'},
+ {id:'AE',n:'UAE',cur:'AED',inv:'UAE e-invoice format, mandatory from 2027',x:197.1,y:70.4,dx:9,dy:4,a:'start'},
+ {id:'SA',n:'Saudi Arabia',cur:'SAR',inv:'ZATCA-integrated e-invoice',x:161.5,y:70.4,dx:0,dy:19,a:'middle'},
+ {id:'QA',n:'Qatar',cur:'QAR',inv:'standard tax invoice',x:181.6,y:58.3,dx:0,dy:-10,a:'middle'},
+ {id:'TR',n:'Türkiye',cur:'TRY',inv:'e-Fatura',x:133.7,y:24.4,dx:9,dy:4,a:'start'},
+ {id:'EG',n:'Egypt',cur:'EGP',inv:'ETA e-invoice',x:118.2,y:58.9,dx:-9,dy:4,a:'end'},
+ {id:'KE',n:'Kenya',cur:'KES',inv:'eTIMS invoice',x:143,y:136.5,dx:9,dy:4,a:'start'},
+ {id:'NG',n:'Nigeria',cur:'NGN',inv:'standard tax invoice',x:50.2,y:109.2,dx:9,dy:4,a:'start'},
+ {id:'ZA',n:'South Africa',cur:'ZAR',inv:'standard tax invoice',x:99.7,y:219.9,dx:9,dy:4,a:'start'}];
+const I=(id,n,role,cat,type,brands,o,p,t,x)=>Object.assign({id,n,role,cat,type,brands,o,p,t},x||{});
+const ITEMS=[
+ I('laptops','Business laptops','use','euc','device',['HP','Dell','Lenovo','Apple'],{workplace:3,hybrid:3,frontline:1,bizapps:1},'The computers your team carries and works on every day.','Commercial notebooks, 13 to 16 inch, with business warranty and remote management.'),
+ I('desktops','Desktops and workstations','use','euc','device',['Dell','HP','Lenovo','Apple'],{workplace:2,ai:1,gaming:1},'Fixed desk computers, including powerful ones for design and data work.','Commercial desktops and ISV-certified workstations.'),
+ I('monitors','Monitors and docks','use','euc','device',['Dell','Samsung','LG','HP'],{workplace:2,hybrid:1,gaming:1},'Bigger screens and one-cable desks.','USB-C monitors and docking stations.'),
+ I('peripherals','Keyboards, mice and headsets','use','euc','device',['Logitech','Jabra','HP'],{workplace:2,hybrid:2},'The small things that make a desk comfortable and calls clear.','Peripherals and UC-certified headsets.'),
+ I('printers','Printers and supplies','use','euc','device',['HP','Canon','Epson'],{workplace:1},'Printing and scanning for the office.','Laser and ink multifunction printers with managed supplies.'),
+ I('phones','Smartphones','use','mob','device',['Samsung','Apple','Xiaomi'],{frontline:3,hybrid:1},'Work phones for people on the move.','Enterprise smartphones with zero-touch enrolment.'),
+ I('tablets','Tablets and rugged handhelds','use','mob','device',['Samsung','Apple','Zebra'],{frontline:3},'Tablets and tough handheld devices for shops, sites and deliveries.','Tablets and rugged mobile computers with scanning.'),
+ I('wearables','Wearables','use','mob','device',['Samsung','Apple','Garmin'],{frontline:1},'Smartwatches and trackers.','Smartwatches and wearable devices.'),
+ I('lifestyle','Audio and lifestyle tech','use','mob','device',['JBL','Sony','Samsung'],{gaming:1},'Headphones, speakers and everyday gadgets.','Consumer audio and lifestyle electronics.'),
+ I('gamingpc','Gaming laptops and desktops','use','game','device',['ASUS ROG','MSI','Lenovo Legion','HP OMEN'],{gaming:3},'Fast computers built for games and creative work.','Gaming notebooks and desktops with discrete GPUs.'),
+ I('consoles','Consoles','use','game','device',['PlayStation','Xbox','Nintendo'],{gaming:2},'Plug-and-play gaming for a lounge or living room.','Current-generation consoles and accessories.',{geos:['IN','AE','SA','QA','TR','ZA'],alt:'gamingpc'}),
+ I('gamingperiph','Gaming displays and peripherals','use','game','device',['Logitech G','Razer','Samsung Odyssey'],{gaming:3},'High-refresh screens, headsets, keyboards and chairs.','High-refresh monitors and esports peripherals.'),
+ I('gpus','Graphics cards and components','use','game','device',['NVIDIA','AMD','Kingston'],{gaming:2,ai:1},'Parts for building or upgrading a powerful computer.','GPUs, memory and storage components.'),
+ I('wifi','Wi-Fi, switches and routers','connect','infra','infra',['Cisco','HPE Aruba','TP-Link'],{workplace:3,gaming:2,data:2,hybrid:1,secure:1},'The network that connects every device in the building.','Campus switching, Wi-Fi 6 and 7 access points, and routing.'),
+ I('collab','Meeting-room and calling devices','connect','tel','device',['Poly','Logitech','Cisco Webex','Yealink'],{hybrid:3,workplace:2},'Cameras, speakers and phones that make meetings work.','Certified room systems and IP telephony endpoints.',{min:1}),
+ I('telecom','Telecom devices and 5G routers','connect','tel','device',['Huawei','Nokia','ZTE'],{frontline:2,hybrid:1},'Mobile-network routers and telecom equipment for sites without a fixed line.','5G customer-premises equipment, fixed wireless access and telecom devices.'),
+ I('endpointsec','Device and email protection','protect','ssd','sub',['Sophos','Microsoft Defender','Trend Micro','CrowdStrike'],{secure:3,hybrid:2,workplace:2,frontline:1},'Stops viruses, scams and data theft on every device and inbox.','Endpoint detection and response with email security.'),
+ I('firewall','Firewalls and secure access','protect','ssd','infra',['Fortinet','Palo Alto Networks','Cisco'],{secure:3,hybrid:2,data:1},'A guarded front door for your network and remote workers.','Next-generation firewalls with SASE and zero-trust access.',{min:1}),
+ I('identity','Sign-in and identity protection','protect','ssd','sub',['Microsoft Entra','Okta'],{secure:2,hybrid:2},'Makes sure only the right people can sign in.','Identity, single sign-on and multi-factor authentication.',{min:1}),
+ I('backup','Backup and recovery','protect','edi','sub',['Veeam','Commvault','Acronis'],{data:3,secure:2,bizapps:1},'Copies of your data that you can restore after a mistake or an attack.','Backup, replication and ransomware recovery.'),
+ I('mdm','Device management','protect','ssd','sub',['Microsoft Intune','Jamf','Samsung Knox'],{frontline:3,hybrid:2,workplace:1},'Set up, lock and update every device from one place.','Unified endpoint management and zero-touch provisioning.',{min:1}),
+ I('cloudbackup','Cloud backup for email and files','protect','ssd','market',['Veeam','Acronis'],{hybrid:2,secure:2,workplace:1},'Keeps a safe copy of your email and shared files.','SaaS backup for productivity suites, from a connected marketplace.',{geos:['IN','AE','SA','QA','ZA','TR'],alt:'backup'}),
+ I('servers','Servers','run','infra','infra',['Dell','HPE','Lenovo'],{data:3,ai:1},'The powerful computers that run your business systems on site.','Rack and tower servers.',{min:2}),
+ I('storage','Enterprise storage','run','edi','infra',['NetApp','Dell','Pure Storage','HPE'],{data:3,ai:1},'Fast, safe shared storage for large amounts of data.','All-flash and hybrid arrays, file and object storage.',{min:2}),
+ I('hci','Hyperconverged and virtualisation','run','edi','infra',['Nutanix','VMware','Microsoft'],{data:2},'Runs many systems on fewer machines.','Hyperconverged infrastructure and hypervisor platforms.',{min:2,geos:['IN','AE','SA','QA','TR','EG','ZA'],alt:'cloud'}),
+ I('cloud','Cloud infrastructure','run','ssd','cloud',['Microsoft Azure','AWS','Google Cloud'],{data:3,ai:2,bizapps:1,hybrid:1},'Rent computing power and storage instead of buying machines.','Infrastructure and platform services, billed on usage.'),
+ I('aiinfra','AI servers and GPU systems','run','infra','infra',['NVIDIA','Dell','HPE'],{ai:2},'Specialised machines for training and running AI.','GPU-accelerated servers and AI-ready infrastructure.',{min:3,geos:['IN','AE','SA','TR','ZA'],alt:'cloud'}),
+ I('productivity','Email, documents and meetings','smart','ssd','sub',['Microsoft 365','Google Workspace'],{workplace:3,hybrid:3,frontline:1,bizapps:1,ai:1},'Email, shared files, chat and video calls.','Productivity and collaboration suites.'),
+ I('crm','Sales, finance and operations apps','smart','ssd','sub',['Microsoft Dynamics 365','Zoho'],{bizapps:3},'One place for customers, quotes, invoices and stock.','CRM and ERP business applications.'),
+ I('einvoice','E-invoicing compliance add-on','smart','ssd','isv',['Local ISV partner'],{bizapps:3},'Makes every invoice meet local tax rules automatically.','Tax-authority e-invoicing integration, built by a local ISV on the base application.',{geos:['SA','AE','IN'],gn:{SA:'ZATCA e-invoicing add-on',AE:'UAE e-invoicing add-on',IN:'GST e-invoicing add-on'}}),
+ I('esign','E-signature','smart','ssd','market',['Connected marketplace SaaS'],{bizapps:2},'Sign quotes and contracts online.','E-signature SaaS brought in from a connected marketplace.',{geos:['IN','AE','SA','QA','ZA']}),
+ I('aiassist','AI assistants for your team','smart','ssd','sub',['Microsoft 365 Copilot','Google Gemini'],{ai:3},'An AI helper inside the tools your team already uses.','Generative AI assistants licensed per user.'),
+ I('aiagents','Industry AI agents','smart','ssd','isv',['AI Exchange ISVs'],{ai:3},'Ready-made AI helpers for jobs like customer service or collections.','Third-party AI agents listed on AI Exchange.',{geos:['IN','AE','SA'],alt:'aiassist'}),
+ I('design','Design and creative software','smart','ssd','sub',['Adobe','Autodesk'],{gaming:1},'Software for design, video and 3D.','Creative, CAD and BIM suites.'),
+ I('deploy','Setup, migration and deployment','help','svc','service',['Redington services','Certified partner'],{data:3,bizapps:3,workplace:2,hybrid:2,frontline:2,ai:1},'People who install everything and move your data across.','Fixed-scope implementation and migration services.'),
+ I('managed','Managed services and support','help','svc','service',['Certified partner','Redington services'],{secure:2,data:2,hybrid:1},'A team that watches and looks after your systems for you.','Managed services with a service-level agreement.',{min:1}),
+ I('training','Training and adoption','help','svc','service',['Redington services'],{ai:3,bizapps:1,hybrid:1},'Helps your people actually use what you bought.','Enablement, certification and adoption programmes.',{min:1}),
+ I('finance','Financing and device-as-a-service','help','svc','service',['Redington'],{workplace:1,data:1},'Spread the cost monthly instead of paying up front.','Channel financing, leasing and device-as-a-service.',{min:1,geos:['IN','AE','SA','ZA']}),
+ I('aiready','AI readiness assessment','help','svc','service',['Redington AI centre of excellence'],{ai:3},'A short review of where AI can help you first.','Use-case discovery and data-readiness assessment.')];
+const byId=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
+const POPULAR=[['laptops','Apple'],['productivity','Microsoft 365'],['firewall','Fortinet'],['servers','Dell'],['gamingpc','ASUS ROG'],['phones','Samsung']];
+const LAYER={base:'Base product',isv:'ISV layer',market:'Marketplace add-on',service:'Service'};
+const LAYER_SUB={base:'first party',isv:'third party',market:'connected marketplace',service:'Redington or partner'};
+const HOWBUY={device:'Through a partner',infra:'Through a partner',sub:'Through a partner, as a subscription',cloud:'Through a partner, billed on usage',isv:'Marketplace or partner',market:'Marketplace, self-service',service:'Redington or partner services'};
+
+const fresh=()=>({step:1,entry:null,product:null,alt:null,outcome:null,size:null,prefs:null,draft:[],geo:null,lang:'plain',route:null,sent:false,view:'need',wings:true,sel:null,addons:[]});
+let S=fresh(), prev=new Set(), timers=[];
+
+const layer=it=>['isv','market','service'].includes(it.type)?it.type:'base';
+const geo=id=>GEOS.find(g=>g.id===id);
+const gName=()=>S.geo?geo(S.geo).n:'';
+const okI=it=>!S.geo||!it.geos||it.geos.includes(S.geo);
+const okB=b=>!(S.geo&&BX[b]&&BX[b].includes(S.geo));
+const famOf=b=>FAMS.find(f=>ECO[f].includes(b));
+const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+const outLabel=()=>{const o=OUT.find(o=>o.id===S.outcome);return o?(S.entry==='explore'?o.p:o.t):''};
+const nameIn=it=>(it.gn&&S.geo&&it.gn[S.geo])||it.n;
+const prefsEff=()=>{if(S.entry==='know'){const f=S.product&&famOf(S.product.brand);return f?[f]:[]}return S.prefs||[]};
+const personaDone=()=>S.entry==='know'?!!S.product&&S.alt!==null:!!S.entry&&!!S.outcome&&S.size!==null&&S.prefs!==null;
+const needWhy=l=>l.pick?'You asked for this directly.':l.addon?'Often bought with your pick; you added it.':l.w===3?'Core to “'+outLabel()+'”.':l.w===2?'Directly supports “'+outLabel()+'”.':'A useful extra for '+SIZES[S.size===null?1:S.size].toLowerCase()+'.';
+const topOutcome=it=>Object.entries(it.o).sort((a,b)=>b[1]-a[1])[0][0];
+
+function brandFor(it,isPick){
+  const ok=it.brands.filter(okB),no=it.brands.filter(b=>!okB(b)),gn=gName();
+  if(isPick){const w=S.product.brand;
+    if(ok.includes(w))return{brand:w,code:'pick',why:'The brand you asked for.',pref:20};
+    if(S.alt&&ok.length)return{brand:ok[0],code:'swapbrand',why:w+' is not offered in '+gn+'. '+ok[0]+' is the closest equivalent we can supply there.',pref:0};
+    return{brand:w,code:'gap',why:w+' is not offered in '+gn+', and you asked for '+w+' only.',pref:0}}
+  if(!ok.length)return{brand:it.brands[0],code:'gap',why:'No brand for this is offered in '+gn+'.',pref:0};
+  const prefs=prefsEff();
+  for(const f of prefs){const m=ok.find(b=>ECO[f].includes(b));if(m)return{brand:m,code:'pref',why:'Stays within your '+f+' preference.',pref:20}}
+  let miss='';for(const f of prefs){const m=no.find(b=>ECO[f].includes(b));if(m){miss=m+' is not offered in '+gn+'. ';break}}
+  return{brand:ok[0],code:'fit',why:miss+(prefs.length?'None of your preferred brands cover this, so we chose the best fit.':'No brand preference given, so we chose the best fit for your size and market.'),pref:0};
+}
+
+/* The recommendation engine: need fit, size fit, preference fit, then the market gate. */
+function compose(){
+  const out={lines:[],left:[],sugg:[],oKey:null},gn=gName();
+  let cand=[];
+  if(S.entry==='know'){
+    if(!S.product)return out;
+    const it=byId[S.product.item],k=topOutcome(it);out.oKey=k;
+    cand=[{it,w:3,pick:true}];
+    ITEMS.filter(x=>x!==it&&x.role!==it.role&&(x.o[k]||0)>=2).sort((a,b)=>b.o[k]-a.o[k]).slice(0,4)
+      .forEach(x=>{if(S.addons.includes(x.id))cand.push({it:x,w:x.o[k],addon:true});else out.sugg.push(x)});
+  }else{
+    if(!S.outcome)return out;
+    const sz=S.size===null?1:S.size;out.oKey=S.outcome;
+    ITEMS.forEach(it=>{const w=it.o[S.outcome]||0;if(!w)return;
+      if((it.min||0)>sz){out.left.push({it,why:'Sized for '+SIZES[it.min].toLowerCase()+' or more.'});return}
+      if(w===1&&sz<2){out.left.push({it,why:'A useful extra for larger teams, not essential at your size.'});return}
+      cand.push({it,w})});
+    cand.sort((a,b)=>b.w-a.w);
+    if(cand.length>10){cand.slice(10).forEach(c=>out.left.push({it:c.it,why:'Lower fit than the ten lines chosen.'}));cand=cand.slice(0,10)}
+  }
+  const ids=new Set(cand.map(c=>c.it.id));
+  cand.forEach(c=>{
+    let l={it:c.it,w:c.w,pick:!!c.pick,addon:!!c.addon,status:'ok',note:'',open:false};
+    if(!okI(c.it)){
+      const alt=c.it.alt&&byId[c.it.alt];
+      if(alt&&okI(alt)&&ids.has(alt.id)){l.status='gap';l.note='Not offered in '+gn+'. '+alt.n+' already covers this need.'}
+      else if(alt&&okI(alt)){ids.add(alt.id);out.lines.push(Object.assign({},l,{status:'gap',note:'Not offered in '+gn+'. Swapped for '+alt.n+'.'}));
+        l={it:alt,w:c.w,pick:false,addon:false,status:'swap',note:'Brought in because '+c.it.n+' is not offered in '+gn+'.',open:false}}
+      else{l.status='gap';l.open=true;l.note='Not offered in '+gn+'. A specialist will advise on a local alternative.'}
+    }
+    out.lines.push(l);
+  });
+  out.lines.forEach(l=>{
+    const b=(l.status==='gap')?{brand:l.it.brands[0],code:'gap',why:l.note,pref:0}:brandFor(l.it,l.pick);
+    l.b=b;
+    if(b.code==='gap'&&l.status!=='gap'){l.status='gap';l.open=true;l.note=b.why}
+    if(b.code==='swapbrand'){l.status='swap';l.note=b.why}
+    l.need=l.w*14;l.size=12;l.pref=b.pref;l.score=l.need+l.size+l.pref;l.name=nameIn(l.it);
+  });
+  return out;
+}
+
+function persona(){
+  const e=S.entry,p={};
+  p.clarity=e==='know'?'Knows the exact product':e==='goal'?'Knows the goal, not the solution':e==='explore'?'Exploring; needs help framing the need':null;
+  p.scope=e==='know'?'A specific product':e==='goal'?'A complete solution':e==='explore'?'Help with a problem':null;
+  if(e==='know'){
+    p.brand=S.product?(S.alt===null?S.product.brand+' preferred':S.alt?S.product.brand+' preferred, open to equivalents':S.product.brand+' only'):null;
+    p.tech=S.product?'Technology already chosen':null;
+  }else{
+    const eco=(S.prefs||[]).filter(f=>ECOSYS.includes(f));
+    p.brand=S.prefs===null?null:S.prefs.length?'Prefers '+list(S.prefs):'Brand-agnostic';
+    p.tech=S.prefs===null?null:eco.length?'Anchored to the '+list(eco)+' ecosystem':'Technology-agnostic; starts from the outcome';
+  }
+  p.guide=S.lang==='plain'?'Plain words, no jargon':'Technical detail';
+  p.name=!e?'Not yet known':e==='know'?'Decided buyer':e==='goal'?'Outcome-led buyer':'Explorer';
+  p.adapts=e==='know'?['Skips discovery questions and goes straight to the product.','Checks the exact brand against your market before anything else.',S.alt===false?'Never substitutes: a gap goes to a specialist.':'Offers the closest equivalent if the brand is not offered locally.']
+   :e==='goal'?['Turns the goal into a solution that spans portfolio areas.',(S.prefs&&S.prefs.length)?'Works within '+list(S.prefs)+' first and fills the rest on fit.':'Chooses every brand on fit, with no brand bias.','Shows the scoring behind every line.']
+   :e==='explore'?['Asks about the situation, not the technology.','Explains every line in plain words.','Suggests a conversation with a specialist before any quote.']:[];
+  return p;
+}
+
+function routes(c){
+  const live=c.lines.filter(l=>l.status!=='gap'),direct=live.filter(l=>layer(l.it)!=='base'),open=c.lines.filter(l=>l.open),g=geo(S.geo);
+  let rec,why;
+  if(open.length){rec='consult';why=open.length+(open.length>1?' lines are':' line is')+' not offered in '+g.n+', so a specialist finds the local alternative first.'}
+  else if(S.entry==='explore'){rec='consult';why='You asked for guidance, so a conversation comes before a quote.'}
+  else if(S.entry==='know'){if(live.length===1&&direct.length===1){rec='direct';why='This line can be bought self-service.'}else{rec='partner';why='You know what you want, and an authorised partner can supply it fastest.'}}
+  else{rec='quote';why='A '+live.length+'-line solution is best priced as one quotation.'}
+  return{rec,why,live,direct,open,list:[
+    {id:'partner',t:'Buy through a Redington partner',d:'We pass the brief to authorised partners in '+g.n+'. They quote, supply and support.'},
+    {id:'quote',t:'Request one consolidated quotation',d:'One quote for every line, in '+g.cur+'.'},
+    {id:'consult',t:'Talk to a specialist first',d:'A short consultation or demo before anything is priced.'},
+    {id:'direct',t:'Buy now on the marketplace',d:direct.length?'Self-service checkout for the '+direct.length+' of '+live.length+' lines that allow it: ISV layers, marketplace add-ons and services.':'None of these lines can be bought self-service. Vendor products go through partners.',off:!direct.length}]};
+}
+
+/* ---------- rendering ---------- */
+function renderRail(){
+  const done=personaDone(),steps=[[1,'Buying persona','How you buy',true],[2,'Geography','Where you need it',done],[3,'Route to market','How you get it',done&&!!S.geo]];
+  $('#rail').innerHTML=steps.map(([n,b,s,can])=>'<button class="step '+(S.step>n?'done':'')+'" '+(S.step===n?'aria-current="step"':'')+' '+(can?'':'disabled')+' data-act="go" data-id="'+n+'"><span class="num">'+(S.step>n?'✓':n)+'</span><span><b>'+b+'</b><small>'+s+'</small></span></button>').join('');
+}
+
+function saidList(){
+  const a=[];
+  if(S.entry)a.push(['entry','What brings you here',ENTRY[S.entry]]);
+  if(S.entry==='know'){
+    if(S.product)a.push(['product','Looking for',S.product.brand+' · '+byId[S.product.item].n]);
+    if(S.alt!==null)a.push(['alt','If not offered locally',S.alt?'Suggest an equivalent':S.product.brand+' only']);
+  }else if(S.entry){
+    if(S.outcome)a.push(['outcome',S.entry==='goal'?'Goal':'Situation',outLabel()]);
+    if(S.size!==null)a.push(['size','Size',SIZES[S.size]]);
+    if(S.prefs!==null)a.push(['prefs','Preferences',S.prefs.length?list(S.prefs):'No preference']);
+  }
+  return a.length?'<ul class="said">'+a.map(([k,l,v])=>'<li><div><span>'+l+'</span>'+v+'</div><button class="link" data-act="edit" data-id="'+k+'">Change</button></li>').join('')+'</ul>':'';
+}
+
+function suggHtml(q){
+  q=(q||'').toLowerCase().trim();
+  let pairs;
+  if(!q)pairs=POPULAR.map(([i,b])=>({it:byId[i],b}));
+  else{const tk=q.split(/\s+/);pairs=[];ITEMS.forEach(it=>it.brands.forEach(b=>{const h=(b+' '+it.n+' '+CATS[it.cat]).toLowerCase();if(tk.every(t=>h.includes(t)))pairs.push({it,b})}));pairs=pairs.slice(0,7)}
+  if(!pairs.length)return '<p class="small">Nothing matches that yet. Try a brand such as Dell or a product such as firewall.</p>';
+  return pairs.map(p=>'<button class="opt" data-act="product" data-id="'+p.it.id+'" data-brand="'+p.b+'"><b>'+p.b+'</b><small>'+p.it.n+' · '+CATS[p.it.cat]+'</small></button>').join('');
+}
+
+function leftPersona(){
+  const e=S.entry,total=e==='know'?3:4;let q='',n=1;
+  if(e==='know'){
+    if(!S.product){n=2;q='<h2>Which product or brand?</h2><p>Type a product, a brand, or both.</p><input class="search" id="q-product" type="search" placeholder="For example: Dell servers" autocomplete="off" aria-label="Product or brand"><div class="opts" id="sugg">'+suggHtml('')+'</div>'}
+    else if(S.alt===null){n=3;const b=S.product.brand;q='<h2>If '+b+' is not offered in your market, should we suggest an equivalent?</h2><div class="opts"><button class="opt" data-act="alt" data-id="1"><b>Yes, show me the closest equivalent</b></button><button class="opt" data-act="alt" data-id="0"><b>No, '+b+' only</b></button></div>'}
+  }else{
+    if(!S.outcome){n=2;q=(e==='goal'?'<h2>What do you want to achieve?</h2>':'<h2>Which of these sounds most like you?</h2>')+'<div class="opts">'+OUT.map(o=>'<button class="opt" data-act="outcome" data-id="'+o.id+'"><b>'+(e==='goal'?o.t:o.p)+'</b></button>').join('')+'</div>'}
+    else if(S.size===null){n=3;q='<h2>'+(e==='goal'?'How many people is this for?':'How many people will use it?')+'</h2><div class="chips">'+SIZES.map((s,i)=>'<button class="chip" data-act="size" data-id="'+i+'">'+s+'</button>').join('')+'</div>'}
+    else if(S.prefs===null){n=4;q='<h2>'+(e==='goal'?'Any brands or platforms to work within?':'Do you already use and like any of these?')+'</h2><p>Pick any that apply, or skip.</p><div class="chips">'+FAMS.map(f=>'<button class="chip" data-act="pref" data-id="'+f+'" aria-pressed="'+S.draft.includes(f)+'">'+f+'</button>').join('')+'</div><div class="stack">'+(S.draft.length?'<button class="btn primary" data-act="prefsdone">Continue with '+list(S.draft)+'</button>':'')+'<button class="btn" data-act="noprefs">'+(e==='goal'?'No preference, recommend the best fit':'Not sure, you choose')+'</button></div>'}
+  }
+  if(!q)q='<h2>That is all we need.</h2><p>'+total+' questions. The stage shows a first cut. Next we check what is offered where you are.</p><button class="btn primary" data-act="go" data-id="2">Next: where do you need it?</button>';
+  else q='<div class="count">Question '+n+' of '+total+'</div>'+q;
+  return '<div class="card q">'+saidList()+q+'</div>';
+}
+
+function mapSvg(){
+  const lats=[21.5,79,136.5,194],lons=[25.5,87.3,149.2,211,272.9];
+  return '<svg class="map" viewBox="0 0 320 250" role="group" aria-label="Schematic map of operating markets">'
+   +lats.map(y=>'<line class="grat" x1="6" x2="314" y1="'+y+'" y2="'+y+'"/>').join('')+lons.map(x=>'<line class="grat" y1="6" y2="244" x1="'+x+'" x2="'+x+'"/>').join('')
+   +'<text class="faint" x="8" y="133">Equator</text><text class="faint" x="312" y="242" text-anchor="end">Schematic, not to scale</text>'
+   +GEOS.map(g=>'<g class="pin '+(S.geo===g.id?'on':'')+'" data-act="geo" data-id="'+g.id+'" tabindex="0" role="button" aria-pressed="'+(S.geo===g.id)+'" aria-label="'+g.n+'">'
+     +(S.geo===g.id?'<circle class="fence" cx="'+g.x+'" cy="'+g.y+'" r="13"/>':'')+'<circle class="hit" cx="'+g.x+'" cy="'+g.y+'" r="11"/><circle class="c" cx="'+g.x+'" cy="'+g.y+'" r="5.5"/><text x="'+(g.x+g.dx)+'" y="'+(g.y+g.dy)+'" text-anchor="'+g.a+'">'+g.n+'</text></g>').join('')+'</svg>';
+}
+
+function leftGeo(){
+  return '<div class="card q"><div class="count">Step 2 of 3</div><h2>Where do you need it?</h2><p>We only show what Redington can supply in that market.</p>'+mapSvg()
+   +'<div class="chips">'+GEOS.map(g=>'<button class="chip" data-act="geo" data-id="'+g.id+'" aria-pressed="'+(S.geo===g.id)+'">'+g.n+'</button>').join('')+'</div>'
+   +'<div class="stack">'+(S.geo?'<button class="btn primary" data-act="go" data-id="3">Next: recommendation and how to buy</button>':'')+'<button class="link" data-act="go" data-id="1">Back to your answers</button></div></div>';
+}
+
+function leftRoute(c){
+  const r=routes(c),g=geo(S.geo);
+  if(!S.route)S.route=r.rec;
+  let h='<div class="card q"><div class="count">Step 3 of 3</div><h2>How would you like to proceed?</h2><p>'+r.why+'</p><div class="stack">'
+   +r.list.map(o=>'<button class="route" data-act="route" data-id="'+o.id+'" aria-pressed="'+(S.route===o.id)+'" '+(o.off?'disabled':'')+'>'+(o.id===r.rec?'<span class="badge">Suggested for you</span>':'')+'<b>'+o.t+'</b><small>'+o.d+'</small></button>').join('')
+   +'<button class="btn primary" data-act="send">Package this enquiry</button><button class="link" data-act="go" data-id="2">Back to geography</button></div></div>';
+  if(S.sent){
+    const t=r.list.find(o=>o.id===S.route).t,ref='PN-'+S.geo+'-'+(1000+(c.lines.length*137+S.route.length*41)%9000);
+    const next={partner:['Authorised partners in '+g.n+' receive the brief.','They confirm stock and price in '+g.cur+'.','You choose a partner and place the order.'],
+      quote:['Redington builds one quotation across every line.','You receive it in '+g.cur+' with local invoice terms.','Accept it to start provisioning and delivery.'],
+      consult:['A specialist for '+g.n+' reviews the brief.','You get a short call or demo.','The recommendation is adjusted, then quoted.'],
+      direct:['Eligible lines go to marketplace checkout.','Vendor products are routed to a partner.','Everything lands on one bill.']}[S.route];
+    h+='<div class="card"><h3>Brief packaged</h3><p class="big">'+ref+'</p><p class="small">Wireframe: nothing has been sent.</p><dl class="sig"><dt>Persona</dt><dd>'+persona().name+'</dd><dt>Market</dt><dd>'+g.n+'</dd><dt>Lines</dt><dd>'+r.live.length+' offered, '+r.open.length+' to resolve</dd><dt>Route</dt><dd>'+t+'</dd></dl><ol class="list">'+next.map(x=>'<li>'+x+'</li>').join('')+'</ol></div>';
+  }
+  return h;
+}
+
+function renderStage(c){
+  const arrival=!S.entry,gn=gName(),lineBy=new Map(c.lines.map(l=>[l.it.id,l])),sugg=new Set(c.sugg.map(x=>x.id));
+  const groups=S.view==='cat'?Object.entries(CATS).map(([id,n])=>({label:n,items:ITEMS.filter(i=>i.cat===id)}))
+    :ROLES.map(r=>({label:S.lang==='plain'?r.p:r.t,items:ITEMS.filter(i=>i.role===r.id)}));
+  const now=new Set();let ti=0,gi=0;
+  const rows=groups.map(gr=>{
+    const tiles=[],ghosts=[];
+    gr.items.forEach(it=>{
+      const l=lineBy.get(it.id);
+      if(l){const k='t:'+it.id;now.add(k);const f=!prev.has(k);
+        const flag=l.status==='gap'?'Not offered in '+gn:l.status==='swap'?'Swapped in for '+gn:l.pick?'Your pick':l.addon?'Added by you':'';
+        tiles.push('<button class="tile '+(l.status==='gap'?'gap ':'')+(l.pick?'pick ':'')+(S.sel===it.id?'sel ':'')+(f?'enter':'')+'" style="--i:'+(f?ti++:0)+'" data-act="sel" data-id="'+it.id+'" aria-pressed="'+(S.sel===it.id)+'"><span class="tn"><span class="dot '+layer(it)+'"></span><span>'+l.name+'</span></span><span class="tb">'+l.b.brand+'</span><span class="tc">'+CATS[it.cat]+'</span>'+(flag?'<span class="flag">'+flag+'</span>':'')+'</button>');
+      }else if(sugg.has(it.id)){const k='s:'+it.id;now.add(k);const f=!prev.has(k);
+        tiles.push('<button class="tile suggest '+(f?'enter':'')+'" style="--i:'+(f?ti++:0)+'" data-act="addon" data-id="'+it.id+'"><span class="tn"><span class="dot '+layer(it)+'"></span><span>'+it.n+'</span></span><span class="tc">'+CATS[it.cat]+'</span><span class="flag">+ Add: often bought with it</span></button>');
+      }else ghosts.push(it);
+    });
+    let gh='';
+    if(!arrival&&S.wings)gh=ghosts.map(it=>{const k='g:'+it.id;now.add(k);const f=!prev.has(k);return '<button class="ghost '+(S.sel===it.id?'sel ':'')+(f?'enter':'')+'" style="--i:'+(f?gi++:0)+'" data-act="sel" data-id="'+it.id+'">'+it.n+'</button>'}).join('');
+    else if(!arrival&&ghosts.length)gh='<span class="more">+'+ghosts.length+' in the wings</span>';
+    return '<div class="row '+(tiles.length?'lit':'')+'"><div class="row-label">'+gr.label+'</div><div class="seats">'+tiles.join('')+gh+'</div></div>';
+  }).join('');
+  prev=now;
+  let head;
+  if(arrival){
+    head='<div class="arrival"><span class="eyebrow">The stage is empty</span><h1>What brings you here today?</h1><p>Three or four short answers. The right products, brands and services from across Redington take their places on the stage as you go.</p><div class="opts">'
+     +'<button class="opt" data-act="entry" data-id="know"><b>I know the product or brand I need</b><small>Take me straight to it and check it is offered in my market.</small></button>'
+     +'<button class="opt" data-act="entry" data-id="goal"><b>I know what I want to achieve</b><small>Help me choose the right solution.</small></button>'
+     +'<button class="opt" data-act="entry" data-id="explore"><b>I would like help understanding my options</b><small>Start from my situation, in plain words.</small></button></div></div>';
+  }else{
+    const live=c.lines.filter(l=>l.status!=='gap'),cats=new Set(live.map(l=>l.it.cat)).size,gaps=c.lines.length-live.length;
+    let h1,p;
+    if(!c.lines.length){h1='Everything Redington offers is waiting in the wings';p=ITEMS.length+' offerings across '+Object.keys(CATS).length+' portfolio areas. Your next answer brings the right ones forward.'}
+    else if(S.step===1){h1=S.entry==='know'?'Straight to your pick':'Taking shape: '+outLabel();p=live.length+(live.length>1?' offerings':' offering')+' from '+cats+' portfolio '+(cats>1?'areas':'area')+(S.entry==='know'?'. Add anything that usually goes with it.':', brought together around your need.')}
+    else if(S.step===2){h1=S.geo?'Fenced to '+gn:'Now, where do you need it?';p=S.geo?live.length+' of '+c.lines.length+' lines are offered in '+gn+(gaps?'. '+gaps+' changed because of the market.':'.'):'Choosing a market removes what cannot be supplied there and adds what is local.'}
+    else{h1='Your recommendation for '+gn;p='Select any line to see why it is here.'}
+    head='<div class="stage-head"><div><h1>'+h1+'</h1><p>'+p+'</p></div></div>';
+  }
+  const foot=arrival?'':'<div class="stage-foot"><div class="legend">'+Object.keys(LAYER).map(k=>'<span><i class="dot '+(k==='base'?'':k)+'"></i>'+LAYER[k]+'</span>').join('')+'</div><div class="tools"><span class="seg" role="group" aria-label="Arrange by"><button data-act="view" data-id="need" aria-pressed="'+(S.view==='need')+'">By need</button><button data-act="view" data-id="cat" aria-pressed="'+(S.view==='cat')+'">By Redington category</button></span><button class="btn small" data-act="wings" aria-pressed="'+S.wings+'">'+(S.wings?'Hide the wings':'Show the full portfolio')+'</button></div></div>';
+  $('#stage').innerHTML=head+rows+foot;
+}
+
+function detailCard(c){
+  if(!S.sel)return '';
+  const it=byId[S.sel],l=c.lines.find(x=>x.it.id===S.sel),gn=gName(),desc=S.lang==='plain'?it.p:it.t;
+  if(!l){
+    const lf=c.left.find(x=>x.it.id===S.sel),sg=c.sugg.some(x=>x.id===S.sel);
+    const why=lf?lf.why:sg?'Often bought with your pick. Use Add on the stage to include it.':!okI(it)?'Not offered in '+gn+'.':S.entry==='know'?'Not part of what you asked for.':c.lines.length?'Does not serve this need.':'Waiting for your next answer.';
+    return '<div class="card"><h3>In the wings</h3><p class="big">'+it.n+'</p><p>'+desc+'</p><p class="small">'+why+'</p><p class="small">Brands: '+it.brands.join(', ')+' · '+CATS[it.cat]+'</p></div>';
+  }
+  const others=it.brands.filter(b=>b!==l.b.brand&&okB(b)),blocked=it.brands.filter(b=>!okB(b)&&b!==l.b.brand);
+  const need=needWhy(l);
+  const market=!S.geo?'Market not chosen yet, so availability is unchecked.':l.status==='gap'?l.note:l.status==='swap'?l.note:'Offered in '+gn+'.';
+  const bars=l.pick?'<p class="small">Chosen by you, so no scoring is applied.</p>'
+    :[['Need fit',l.need,42],['Size fit',l.size,12],['Preference',l.pref,20]].map(([n,v,m])=>'<div class="bar"><span>'+n+'</span><i><b style="width:'+Math.round(v/m*100)+'%"></b></i><em>'+v+'/'+m+'</em></div>').join('');
+  return '<div class="card"><h3>Why this is here</h3><p class="big">'+l.name+' · '+l.b.brand+'</p><p>'+desc+'</p>'+bars
+   +'<ul class="list">'+[...new Set([need,l.b.why,market])].map(x=>'<li>'+x+'</li>').join('')+'</ul>'
+   +'<p class="small" style="margin-top:10px">'+(others.length?'Also available: '+others.join(', ')+'. ':'')+(blocked.length?'Not offered in '+gn+': '+blocked.join(', ')+'. ':'')+'</p>'
+   +'<p class="small">'+LAYER[layer(it)]+' ('+LAYER_SUB[layer(it)]+') · '+HOWBUY[it.type]+' · '+CATS[it.cat]+'</p></div>';
+}
+
+function renderRight(c){
+  const p=persona(),dd=v=>v?'<dd>'+v+'</dd>':'<dd class="unk">Not yet known</dd>';
+  let h='<div class="card"><h3>Buying persona</h3><p class="who">'+p.name+'</p><dl class="sig"><dt>Clarity</dt>'+dd(p.clarity)+'<dt>Looking for</dt>'+dd(p.scope)+'<dt>Brand</dt>'+dd(p.brand)+'<dt>Technology</dt>'+dd(p.tech)+'<dt>Guidance</dt>'+dd(p.guide)+'</dl>'
+   +(p.adapts.length?'<h3 style="margin-top:14px">How the journey adapts</h3><ul class="list" style="margin-top:0">'+p.adapts.map(a=>'<li>'+a+'</li>').join('')+'</ul>':'')+'</div>';
+  if(S.geo&&S.step>=2){
+    const g=geo(S.geo),live=c.lines.filter(l=>l.status!=='gap'),ch=c.lines.filter(l=>l.status!=='ok').map(l=>'<li><b>'+l.name+':</b> '+l.note+'</li>')
+      .concat(c.lines.filter(l=>l.status==='ok'&&l.it.gn&&l.it.gn[S.geo]).map(l=>'<li><b>'+l.name+':</b> the local version for '+g.n+'.</li>'));
+    h+='<div class="card"><h3>Geography</h3><dl class="sig"><dt>Market</dt><dd>'+g.n+'</dd><dt>Billed in</dt><dd>'+g.cur+'</dd><dt>Invoice</dt><dd>'+g.inv[0].toUpperCase()+g.inv.slice(1)+'</dd><dt>Offered</dt><dd>'+live.length+' of '+c.lines.length+' lines</dd></dl>'
+     +(ch.length?'<h3 style="margin-top:14px">What the market changed</h3><ul class="list" style="margin-top:0">'+ch.join('')+'</ul>':'<p class="small" style="margin-top:10px">Every line is offered here, so nothing changed.</p>')+'</div>';
+  }
+  h+=detailCard(c);
+  if(c.left.length)h+='<div class="card"><h3>Considered and left out</h3><ul class="list" style="margin-top:0">'+c.left.map(x=>'<li><b>'+x.it.n+':</b> '+x.why+'</li>').join('')+'</ul></div>';
+  $('#right').innerHTML=h;
+}
+
+function renderSheet(c){
+  const el=$('#sheet');
+  if(S.step!==3){el.innerHTML='';return}
+  const g=geo(S.geo),r=routes(c),live=r.live,ord=['base','isv','market','service'];
+  const lines=c.lines.slice().sort((a,b)=>ord.indexOf(layer(a.it))-ord.indexOf(layer(b.it))||b.score-a.score);
+  const bm=new Map();live.forEach(l=>{if(!bm.has(l.b.brand))bm.set(l.b.brand,[]);bm.get(l.b.brand).push(l.name)});
+  const bl=[...bm.entries()],brands=bl.slice(0,5).map(([b,n])=>b+' ('+n.join('; ')+')').join(', ')+(bl.length>5?', and '+(bl.length-5)+' more':'');
+  const inPref=live.filter(l=>l.b.code==='pref').length,pf=prefsEff();
+  const what=S.entry==='know'?byId[S.product.item].n+' from '+S.product.brand+(live.length>1?', plus '+(live.length-1)+' you added':'')+'.':live.length+' lines that work as one solution: '+list(live.slice(0,4).map(l=>l.name))+(live.length>4?', and '+(live.length-4)+' more':'')+'.';
+  const why=S.entry==='know'?'You asked for this exact product. We checked it against '+g.n+' and added nothing you did not choose.':'You told us: “'+outLabel()+'”, for '+SIZES[S.size].toLowerCase()+'. Every line is scored on need, size and preference.'+(pf.length?' '+inPref+' of '+live.length+' sit within your '+list(pf)+' preference; the rest are best fit.':' With no brand preference, each brand is chosen on fit.');
+  const where=live.length+' of '+c.lines.length+' lines are offered in '+g.n+'.'+(r.open.length?' '+r.open.length+' need a local alternative.':'')+' Billed in '+g.cur+' with a '+g.inv+'.';
+  const next=r.list.find(o=>o.id===(S.route||r.rec)).t+'. '+r.why;
+  const lay=ord.map(k=>{const ls=live.filter(l=>layer(l.it)===k);return '<div><h4><i class="dot '+(k==='base'?'':k)+'"></i>'+LAYER[k]+' · '+ls.length+'</h4><p>'+(ls.length?ls.map(l=>l.name).join(', '):'None in this recommendation')+'</p></div>'}).join('');
+  el.innerHTML='<div class="card sheet"><h2>Recommendation</h2><div class="five">'
+   +[['What we recommend',what],['Why it fits',why],['Brands and their role',brands||'None offered in this market.'],['Where',where],['What to do next',next]].map(([t,x])=>'<div><h4>'+t+'</h4><p>'+x+'</p></div>').join('')+'</div>'
+   +'<h3>How the solution stacks up</h3><div class="layers">'+lay+'</div>'
+   +'<div class="scroll"><table><thead><tr><th>Layer</th><th>Offering</th><th>Brand</th><th>Why it is here</th><th>'+g.n+'</th><th>How to buy</th></tr></thead><tbody>'
+   +lines.map(l=>{const k=layer(l.it);return '<tr class="'+(l.status==='gap'?'gaprow':'')+'"><td><i class="dot '+(k==='base'?'':k)+'"></i>'+LAYER[k]+'</td><td><b>'+l.name+'</b></td><td>'+l.b.brand+'</td><td>'+(l.status==='gap'?l.note:needWhy(l)+(l.status==='swap'?' '+l.note:l.b.code==='pref'?' '+l.b.why:''))+'</td><td>'+(l.status==='gap'?'<span class="no">Not offered</span>':l.status==='swap'?'<span class="sw">Swapped in</span>':'<span class="ok">Offered</span>')+'</td><td>'+(l.status==='gap'?(l.open?'Specialist':'Not needed'):HOWBUY[l.it.type])+'</td></tr>'}).join('')
+   +'</tbody></table></div><p class="small" style="margin-top:12px">Design intent: base products, ISV layers, marketplace add-ons and services arrive on one bill from Redington in '+g.cur+'.</p></div>';
+}
+
+function render(){
+  const c=compose();
+  if(S.sel&&!byId[S.sel])S.sel=null;
+  if(!S.sel&&c.lines.length){const top=c.lines.filter(l=>l.status!=='gap').sort((a,b)=>b.score-a.score)[0]||c.lines[0];S.sel=top.it.id}
+  const app=$('#app');app.dataset.phase=S.entry?'journey':'arrival';
+  $('#left').hidden=!S.entry;$('#right').hidden=!S.entry;
+  $('#lang-plain').setAttribute('aria-pressed',S.lang==='plain');$('#lang-tech').setAttribute('aria-pressed',S.lang==='tech');
+  renderRail();
+  if(S.entry)$('#left').innerHTML=S.step===1?leftPersona():S.step===2?leftGeo():leftRoute(c);
+  renderStage(c);renderSheet(c);
+  if(S.entry)renderRight(c);
+}
+
+/* ---------- actions ---------- */
+const stale=()=>{S.sel=null;S.sent=false;S.route=null};
+const A={
+  entry(id){S.entry=id;S.lang=id==='explore'?'plain':'tech';stale()},
+  product(id,el){S.product={item:id,brand:el?el.dataset.brand:arguments[2]};S.addons=[];stale()},
+  alt(id){S.alt=id==='1'||id===true;stale()},
+  outcome(id){S.outcome=id;stale()},
+  size(id){S.size=+id;stale()},
+  pref(id){S.draft=S.draft.includes(id)?S.draft.filter(x=>x!==id):S.draft.concat(id)},
+  prefsdone(){S.prefs=S.draft.slice();stale()},
+  noprefs(){S.prefs=[];S.draft=[];stale()},
+  edit(id){
+    const order=S.entry==='know'?['entry','product','alt']:['entry','outcome','size','prefs'];
+    order.slice(order.indexOf(id)).forEach(k=>{if(k==='entry'){const lang=S.lang,geoKeep=S.geo;S=fresh();S.lang=lang;S.geo=geoKeep}else if(k==='product'){S.product=null;S.addons=[]}else if(k==='alt')S.alt=null;else if(k==='outcome')S.outcome=null;else if(k==='size')S.size=null;else{S.prefs=null;S.draft=[]}});
+    S.step=1;stale()},
+  go(id){const n=+id;if(n===1)S.step=1;else if(n===2&&personaDone())S.step=2;else if(n===3&&personaDone()&&S.geo)S.step=3;S.sent=false;if(n!==3)S.route=null},
+  geo(id){S.geo=id;stale()},
+  route(id){S.route=id;S.sent=false},
+  send(){S.sent=true},
+  sel(id){S.sel=id},
+  addon(id){S.addons.push(id);S.sel=id},
+  view(id){S.view=id;prev=new Set()},
+  wings(){S.wings=!S.wings},
+  lang(id){S.lang=id},
+  restart(){S=fresh();prev=new Set()}
+};
+const stopDemo=()=>{timers.forEach(clearTimeout);timers=[]};
+const DEMOS=[
+ [[200,()=>A.entry('know')],[1300,()=>{S.product={item:'laptops',brand:'Apple'};stale()}],[1500,()=>A.alt('0')],[1500,()=>A.go(2)],[1200,()=>A.geo('EG')],[2000,()=>A.go(3)]],
+ [[200,()=>A.entry('goal')],[1300,()=>A.outcome('bizapps')],[1500,()=>A.size(2)],[1300,()=>A.noprefs()],[1500,()=>A.go(2)],[1200,()=>A.geo('SA')],[2000,()=>A.go(3)]],
+ [[200,()=>A.entry('explore')],[1300,()=>A.outcome('hybrid')],[1500,()=>A.size(1)],[1300,()=>{S.draft=['Microsoft'];A.prefsdone()}],[1500,()=>A.go(2)],[1200,()=>A.geo('IN')],[2000,()=>A.go(3)]]];
+function demo(n){stopDemo();S=fresh();prev=new Set();render();let t=0;DEMOS[n].forEach(([d,fn])=>{t+=d;timers.push(setTimeout(()=>{fn();render()},t))})}
+
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-act]');if(!el||el.disabled)return;
+  const act=el.dataset.act,id=el.dataset.id;
+  if(act==='demo'){demo(+id);return}
+  stopDemo();A[act](id,el);render();
+});
+document.addEventListener('keydown',e=>{
+  if((e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('g.pin')){e.preventDefault();stopDemo();A.geo(e.target.closest('g.pin').dataset.id);render()}
+});
+document.addEventListener('input',e=>{if(e.target.id==='q-product'){const s=$('#sugg');if(s)s.innerHTML=suggHtml(e.target.value)}});
+render();
+})();
+</script>
+
+</html>
